@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SUNABACO珈琲｜日本一美味しいカフェオレ</title>
+  <meta name="description" content="SUNABACO珈琲公式サイト。老舗の落ち着きと上質な一杯。ブラウン×ゴールドの世界観で、メニュー・店舗情報・アクセス・予約をご案内。キャッチコピーは『日本一美味しいカフェオレ』。" />
+  <style>
+    /* ===== Color & Typography ===== */
+    :root{
+      --brown-900:#2c1a18;  /* header bg */
+      --brown-800:#3b2a24;  /* main bg */
+      --brown-700:#4e342e;  /* cards */
+      --brown-100:#f7f2ea;  /* paper */
+      --gold:#d4af37;       /* accent */
+      --gold-soft:#f0e2b6;  /* soft accent */
+      --ink:#2a2422;
+      --muted:#bbae9c;
+      --radius:18px;
+      --shadow:0 14px 28px rgba(0,0,0,.18);
+      --shadow-soft:0 10px 20px rgba(0,0,0,.10);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+      color:var(--ink);
+      background:linear-gradient(180deg,var(--brown-800), #291a17 40%, #231412 100%);
+      -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    }
+    a{color:var(--gold);text-decoration:none}
+    .container{max-width:1080px;margin:0 auto;padding:0 20px}
+
+    /* ===== Header ===== */
+    header{
+      background:linear-gradient(180deg,var(--brown-900), #241311);
+      border-bottom:1px solid rgba(212,175,55,.25);
+    }
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .crest{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+      background: radial-gradient(65% 65% at 30% 30%, #f7f2ea 0%, #e8ddc7 100%);
+      border:1px solid rgba(212,175,55,.5); box-shadow: inset 0 0 0 2px rgba(212,175,55,.15)}
+    .brand h1{font-size:clamp(24px, 4vw, 36px);color:var(--gold);margin:0;letter-spacing:.08em}
+    .brand small{display:block;color:var(--gold-soft);font-size:12px;letter-spacing:.12em}
+    nav{display:flex;gap:14px;flex-wrap:wrap}
+    .nav-link{color:#f0e7d9;font-size:14px;opacity:.9}
+    .btn{display:inline-flex;align-items:center;gap:.6em;padding:12px 18px;border-radius:999px;font-weight:700;border:1px solid rgba(212,175,55,.6);color:#2b221b;background:linear-gradient(180deg,#f6e8c2,#e6d297);box-shadow:var(--shadow-soft)}
+
+    /* ===== Hero ===== */
+    .hero{position:relative;overflow:hidden}
+    .hero-wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center;padding:42px 0}
+    .hero h2{margin:0 0 8px;color:#f6e8c2;font-size:clamp(22px,3vw,28px);font-weight:600;letter-spacing:.18em}
+    .hero .title{font-size:clamp(34px,6vw,56px);line-height:1.1;margin:0 0 12px;color:var(--gold)}
+    .catch{font-family:"Yu Mincho", serif;color:#f8f0da;font-size:clamp(18px,2.6vw,22px);margin:0 0 16px}
+    .sub{color:#e7d9c5;opacity:.9}
+    .hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .outline{background:transparent;color:#f0e7d9;border-color:rgba(240,231,217,.6)}
+
+    /* Illustration (coffee emblem) */
+    .emblem{aspect-ratio:1/1;border-radius:22px;background:radial-gradient(80% 80% at 50% 20%, #5a4037 0%, #3b2823 100%);border:1px solid rgba(212,175,55,.25);display:grid;place-items:center}
+
+    /* ===== Sections (paper cards on dark) ===== */
+    section.paper{background:var(--brown-100);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin:28px 0}
+    .section-title{margin:6px 0 10px;font-size:clamp(20px,3vw,26px);color:var(--brown-800);letter-spacing:.12em}
+    .lead{color:#6a5a4e}
+
+    /* Menu grid */
+    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+    .card{background:#fff;border:1px solid #efeadf;border-radius:14px;box-shadow:var(--shadow-soft);padding:16px}
+    .card h3{margin:8px 0 6px;color:var(--brown-800)}
+    .price{color:var(--gold);font-weight:700}
+
+    /* Info grid */
+    .info-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:10px}
+    .info-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+    .info-item{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #efe7d9;border-radius:12px;padding:12px}
+    .info-label{min-width:4.5em;color:#7a5c4f;font-weight:700}
+    .map{border-radius:12px;border:1px solid #efe7d9;overflow:hidden}
+
+    /* Gallery (wireframe placeholders) */
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+    .ph{aspect-ratio:4/3;border-radius:12px;position:relative;overflow:hidden;background:repeating-linear-gradient(45deg,#eee,#eee 10px,#f6f0e3 10px,#f6f0e3 20px);border:1px dashed #d9cdb7}
+    .ph::after{content:"IMAGE";position:absolute;inset:0;display:grid;place-items:center;color:#a89578;font-weight:700;letter-spacing:.3em}
+
+    /* Footer */
+    footer{color:#e9dcc5;opacity:.9;padding:24px 0;border-top:1px solid rgba(212,175,55,.2);margin-top:36px}
+
+    /* Responsive */
+    @media (max-width: 960px){
+      .hero-wrap{grid-template-columns:1fr}
+      .menu-grid{grid-template-columns:1fr 1fr}
+      .info-grid{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 560px){
+      .menu-grid{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== Header ===== -->
+  <header>
+    <div class="container header-inner">
+      <div class="brand" aria-label="サイトロゴ">
+        <div class="crest" aria-hidden="true">☕</div>
+        <div>
+          <h1>SUNABACO珈琲</h1>
+          <small>Since 1975 — Classic Roastery</small>
+        </div>
+      </div>
+      <nav aria-label="サイトナビゲーション">
+        <a class="nav-link" href="#menu">メニュー</a>
+        <a class="nav-link" href="#about">こだわり</a>
+        <a class="nav-link" href="#shop">店舗情報</a>
+        <a class="btn" href="#reserve">予約する</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="container hero-wrap">
+      <div>
+        <h2>日本一美味しいカフェオレ</h2>
+        <p class="title">老舗の一杯で、
+          <span style="color:#f6e8c2">今日</span>を整える。</p>
+        <p class="catch">丁寧に挽いた豆と自家製ミルクブレンド。まろやかで芳醇な余韻。</p>
+        <p class="sub">— SUNABACO珈琲は、落ち着いた空間で上質な時間をお届けします。</p>
+        <div class="hero-cta">
+          <a class="btn" href="#reserve">席を予約</a>
+          <a class="btn outline" href="#menu">メニューを見る</a>
+        </div>
+      </div>
+      <div class="emblem" aria-hidden="true">
+        <!-- シンプルな金箔風エンブレム（SVG） -->
+        <svg viewBox="0 0 320 320" width="88%" height="88%" role="img" aria-label="コーヒー紋章">
+          <defs>
+            <radialGradient id="g" cx="50%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#f9e9c7"/>
+              <stop offset="80%" stop-color="#d4af37"/>
+              <stop offset="100%" stop-color="#a8892c"/>
+            </radialGradient>
+          </defs>
+          <circle cx="160" cy="160" r="120" fill="url(#g)" stroke="#aa8d2f"/>
+          <g fill="none" stroke="#7b5d20" stroke-width="2" opacity=".6">
+            <circle cx="160" cy="160" r="100"/>
+            <circle cx="160" cy="160" r="80"/>
+          </g>
+          <g fill="#6a4a3e">
+            <path d="M100 180c0-30 25-55 60-55s60 25 60 55c-10 20-35 25-60 25s-50-5-60-25z"/>
+            <rect x="115" y="140" width="90" height="8" rx="4" fill="#7a564a"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Menu ===== -->
+  <section id="menu" class="container paper" aria-labelledby="menu-title">
+    <h2 id="menu-title" class="section-title">おすすめメニュー</h2>
+    <p class="lead">定番から季節限定まで。厳選素材の風味を最大限に。</p>
+    <div class="menu-grid">
+      <article class="card">
+        <h3>カフェオレ（看板）</h3>
+        <p>自家焙煎豆×自家製ミルクの黄金比。なめらかな口当たり。</p>
+        <p class="price">¥580</p>
+      </article>
+      <article class="card">
+        <h3>ブレンドコーヒー</h3>
+        <p>深いコクと香り。食事にもスイーツにも合うバランス。</p>
+        <p class="price">¥520</p>
+      </article>
+      <article class="card">
+        <h3>季節のスイーツ</h3>
+        <p>素材の味を活かした手づくり。数量限定。</p>
+        <p class="price">¥480〜</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== About / Story ===== -->
+  <section id="about" class="container paper" aria-labelledby="about-title">
+    <h2 id="about-title" class="section-title">SUNABACO珈琲のこだわり</h2>
+    <p class="lead">1975年創業。手間を惜しまない職人仕事と、毎日飲みたくなる一杯。</p>
+    <div class="gallery" aria-label="フォトギャラリー（ワイヤーフレーム）">
+      <div class="ph"></div>
+      <div class="ph"></div>
+      <div class="ph"></div>
+      <div class="ph"></div>
+    </div>
+  </section>
+
+  <!-- ===== Shop info ===== -->
+  <section id="shop" class="container paper" aria-labelledby="shop-title">
+    <h2 id="shop-title" class="section-title">店舗情報・アクセス</h2>
+    <div class="info-grid">
+      <ul class="info-list" aria-label="基本情報">
+        <li class="info-item"><span class="info-label">住所</span><span>〒123-4567 東京都〇〇区〇〇町1-2-3</span></li>
+        <li class="info-item"><span class="info-label">営業時間</span><span>9:00–20:00（年中無休）</span></li>
+        <li class="info-item"><span class="info-label">電話</span><span>03-1234-5678</span></li>
+        <li class="info-item"><span class="info-label">席数</span><span>カウンター6席／テーブル20席</span></li>
+      </ul>
+      <div class="map" aria-label="地図">
+        <!-- Google マップの埋め込みURLに差し替えてください -->
+        <iframe title="SUNABACO珈琲の地図" src="https://www.google.com/maps?q=tokyo&output=embed" width="100%" height="300" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Reserve (dummy form) ===== -->
+  <section id="reserve" class="container paper" aria-labelledby="reserve-title">
+    <h2 id="reserve-title" class="section-title">ご予約</h2>
+    <p class="lead">お席のご予約は下記フォーム（ダミー）またはお電話にて承ります。</p>
+    <form onsubmit="event.preventDefault(); alert('送信のデモです。実運用ではGoogleフォーム等をご利用ください。');" aria-label="簡易予約フォーム">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <label class="card">
+          お名前<br>
+          <input type="text" required placeholder="例）山田 太郎" style="width:100%;padding:10px;border:1px solid #e6dcc8;border-radius:8px;margin-top:6px"/>
+        </label>
+        <label class="card">
+          人数<br>
+          <input type="number" min="1" max="10" value="2" style="width:100%;padding:10px;border:1px solid #e6dcc8;border-radius:8px;margin-top:6px"/>
+        </label>
+        <label class="card">
+          日時<br>
+          <input type="datetime-local" style="width:100%;padding:10px;border:1px solid #e6dcc8;border-radius:8px;margin-top:6px"/>
+        </label>
+        <label class="card">
+          連絡先<br>
+          <input type="tel" placeholder="090-1234-5678" style="width:100%;padding:10px;border:1px solid #e6dcc8;border-radius:8px;margin-top:6px"/>
+        </label>
+      </div>
+      <div style="margin-top:12px">
+        <button class="btn" type="submit">送信する（デモ）</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div>
+        <strong style="color:var(--gold);letter-spacing:.12em">SUNABACO珈琲</strong>
+        <div style="font-size:12px;color:#d6c8a9">「日本一美味しいカフェオレ」</div>
+      </div>
+      <small>© <span id="year"></span> SUNABACO Coffee Roastery</small>
+    </div>
+  </footer>
+
+  <script>
+    // 年号を自動更新
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
